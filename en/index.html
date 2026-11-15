@@ -39,9 +39,9 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Loretokloster Salzburg">
-    <link rel="icon" type="image/png" href="../static/img/logo.png?v=d70e62c9f9bb">
-    <link rel="apple-touch-icon" href="../static/img/logo.png?v=d70e62c9f9bb">
-    <link rel="manifest" href="../manifest.webmanifest?v=d70e62c9f9bb">
+    <link rel="icon" type="image/png" href="../static/img/logo.png?v=9e7a65110231">
+    <link rel="apple-touch-icon" href="../static/img/logo.png?v=9e7a65110231">
+    <link rel="manifest" href="../manifest.webmanifest?v=9e7a65110231">
     
     <!-- Alternate language links for SEO -->
     
@@ -54,8 +54,28 @@
     <link rel="alternate" hreflang="en" href="https://www.maria-loreto-kapuzinerinnen.com/en/">
     
     
-    <link rel="stylesheet" href="../static/css/main.css?v=d70e62c9f9bb">
-    <link rel="stylesheet" href="../static/css/loretokloster.css?v=d70e62c9f9bb">
+    <link rel="stylesheet" href="../static/css/main.css?v=9e7a65110231">
+    
+    
+    <link rel="stylesheet" href="../static/css/motion.css?v=9e7a65110231">
+    
+    <link rel="stylesheet" href="../static/css/loretokloster.css?v=9e7a65110231">
+    
+    <script>
+        // Motion layer (static/css/motion.css + static/js/motion.js). Content hidden for reveal
+        // animations becomes visible again if motion.js has not booted after 3 seconds.
+        (function() {
+            var root = document.documentElement;
+            if (!window.matchMedia || !('IntersectionObserver' in window)) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            root.classList.add('motion');
+            setTimeout(function() {
+                if (!window.__motionBooted) root.classList.remove('motion');
+            }, 3000);
+        })();
+    </script>
+    <script defer src="../static/js/motion.js?v=9e7a65110231"></script>
+    
     
 </head>
 <body>
@@ -74,7 +94,7 @@
     <header class="site-header">
         <div class="container">
             <a href="../en/" class="logo">
-                <img src="../static/img/logo.png?v=d70e62c9f9bb" alt="Loretokloster Salzburg" class="logo-image">
+                <img src="../static/img/logo.png?v=9e7a65110231" alt="Loretokloster Salzburg" class="logo-image">
                 
                 <span class="logo-text">Loretokloster Salzburg</span>
                 
@@ -112,7 +132,7 @@
     
     
         
-        <a href="https://www.mpl-apostolate.com/faltbildchen/gebete-zum-gnadenreichen-loretokindl-von-salzbug" target="_blank" rel="noopener noreferrer" class="dropdown-link">Prayers to the Loreto Child</a>
+        <a href="https://www.mpl-apostolate.com/faltbildchen/gebete-zum-gnadenreichen-loretokindl-von-salzburg" target="_blank" rel="noopener noreferrer" class="dropdown-link">Prayers to the Loreto Child</a>
         
     
     
@@ -225,7 +245,7 @@
     
     
         
-        <a href="https://www.mpl-apostolate.com/faltbildchen/gebete-zum-gnadenreichen-loretokindl-von-salzbug" target="_blank" rel="noopener noreferrer" class="mobile-nav-link mobile-nav-level-1">Prayers to the Loreto Child</a>
+        <a href="https://www.mpl-apostolate.com/faltbildchen/gebete-zum-gnadenreichen-loretokindl-von-salzburg" target="_blank" rel="noopener noreferrer" class="mobile-nav-link mobile-nav-level-1">Prayers to the Loreto Child</a>
         
     
             
@@ -312,50 +332,6 @@
     
     
     
-    <section class="content-section" style="--section-nesting-depth: 0;">
-        
-
-        
-
-        <div class="section-inner">
-            
-
-            
-            
-
-            
-            <div class="section-body">
-                <div class="event-notice" data-hide-after="2026-10-04"> <p class="event-notice__title"><strong>Solemnity of Our Holy Father Francis</strong><br> on 4 October 2026 — all the faithful are cordially invited</p>
-<p><strong>Saturday, 3 October</strong><br> 4:30 pm Rosary<br> 5:00 pm Solemn Transitus "Passing of our Holy Father Francis" with blessing with individual relics</p>
-<p><strong>Sunday, 4 October</strong><br> 6:30 and 8:00 am Solemn Mass in honor of our Holy Father Francis, followed by blessing with individual relics<br> 4:55 pm Solemn Rosary devotion in honor of St Francis, Tantum Ergo, Eucharistic Benediction, followed by blessing with individual relics</p>
-<p class="event-notice__quote">"My God and my All!"<br> (St Francis)</p> </div>
-
-            </div>
-            
-
-            
-
-            
-
-            
-
-            
-            
-
-            
-        </div>
-
-        
-        
-    </section>
-    
-
-    
-        
-    
-    
-    
-    
     
     
     
@@ -410,11 +386,17 @@
 
         
         
+        
     </section>
     
 
     
         
+    
+    
+    
+    
+    
     
     
     
@@ -530,11 +512,17 @@
         </div>
         
         
+        
     </section>
     
 
     
         
+    
+    
+    
+    
+    
     
     
     
@@ -591,11 +579,17 @@
         </div>
         
         
+        
     </section>
     
 
     
         
+    
+    
+    
+    
+    
     
     
     
@@ -642,11 +636,17 @@
 
         
         
+        
     </section>
     
 
     
         
+    
+    
+    
+    
+    
     
     
     
@@ -693,11 +693,17 @@
 
         
         
+        
     </section>
     
 
     
         
+    
+    
+    
+    
+    
     
     
     
@@ -744,11 +750,17 @@
 
         
         
+        
     </section>
     
 
     
         
+    
+    
+    
+    
+    
     
     
     
@@ -797,11 +809,17 @@
 
         
         
+        
     </section>
     
 
     
         
+    
+    
+    
+    
+    
     
     
     
@@ -841,6 +859,7 @@
             
         </div>
 
+        
         
         
         <div class="gallery-grid">
@@ -1002,6 +1021,12 @@
             const hideAfter = new Date(el.getAttribute('data-hide-after') + 'T23:59:59+02:00');
             if (!isNaN(hideAfter) && new Date() > hideAfter) {
                 el.style.display = 'none';
+                // Never leave an empty card behind: hide the enclosing section too
+                // if nothing visible is left in it.
+                const section = el.closest('section');
+                if (section && !section.querySelector('img, picture, video, iframe') && !section.textContent.trim()) {
+                    section.style.display = 'none';
+                }
             }
         });
 

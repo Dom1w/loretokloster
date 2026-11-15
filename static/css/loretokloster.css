@@ -6,9 +6,9 @@
   --color-bg-alt: #e9e2d5;
 }
 
-/* Temporary event notice (e.g. Hochfest des hl. Vaters Franziskus 2026).
-   Uses data-hide-after so it disappears client-side once the date has passed;
-   remove the section from home.yaml once the event is over. */
+/* Reusable temporary event notice box. Put it in its OWN section (no heading) in home.yaml as
+   <div class="event-notice" data-hide-after="YYYY-MM-DD">; it hides itself (and its section) after that
+   date. Remove the section from origin + translations once the event is over, keep this CSS. */
 .event-notice {
   border: 2px solid var(--color-primary);
   background: var(--color-bg-alt);

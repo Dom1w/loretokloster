@@ -13,6 +13,6 @@ Die Website dient Besuchern und Pilgern als kompakte Orientierung zum Loretoklos
 
 ## Externe Kontexte
 
-- [Gebete zum Loretokindl](https://www.mpl-apostolate.com/faltbildchen/gebete-zum-gnadenreichen-loretokindl-von-salzbug): Externe Gebetsseite auf MPL Apostolate.
+- [Gebete zum Loretokindl](https://www.mpl-apostolate.com/faltbildchen/gebete-zum-gnadenreichen-loretokindl-von-salzburg): Externe Gebetsseite auf MPL Apostolate.
 - [Sage vom Loretokindlein](https://www.sagen.at/doku/Loreto/Loretokindlein.html): Externer Hintergrund zur Legende.
 - [XML-Sitemap](https://www.maria-loreto-kapuzinerinnen.com/sitemap.xml): Maschinenlesbare Liste aller gebauten Seiten.
