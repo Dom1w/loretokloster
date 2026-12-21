@@ -3,32 +3,42 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.maria-loreto-kapuzinerinnen.com/de/</loc>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.maria-loreto-kapuzinerinnen.com/de/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maria-loreto-kapuzinerinnen.com/de/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.maria-loreto-kapuzinerinnen.com/en/" />
   </url>
   <url>
     <loc>https://www.maria-loreto-kapuzinerinnen.com/en/</loc>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.maria-loreto-kapuzinerinnen.com/de/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maria-loreto-kapuzinerinnen.com/de/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.maria-loreto-kapuzinerinnen.com/en/" />
   </url>
   <url>
     <loc>https://www.maria-loreto-kapuzinerinnen.com/de/375-jahre-gnadenreiches-loretokindlein-in-salzburg.html</loc>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.maria-loreto-kapuzinerinnen.com/de/375-jahre-gnadenreiches-loretokindlein-in-salzburg.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maria-loreto-kapuzinerinnen.com/de/375-jahre-gnadenreiches-loretokindlein-in-salzburg.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.maria-loreto-kapuzinerinnen.com/en/375-jahre-gnadenreiches-loretokindlein-in-salzburg.html" />
   </url>
   <url>
     <loc>https://www.maria-loreto-kapuzinerinnen.com/en/375-jahre-gnadenreiches-loretokindlein-in-salzburg.html</loc>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.maria-loreto-kapuzinerinnen.com/de/375-jahre-gnadenreiches-loretokindlein-in-salzburg.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maria-loreto-kapuzinerinnen.com/de/375-jahre-gnadenreiches-loretokindlein-in-salzburg.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.maria-loreto-kapuzinerinnen.com/en/375-jahre-gnadenreiches-loretokindlein-in-salzburg.html" />
   </url>
   <url>
     <loc>https://www.maria-loreto-kapuzinerinnen.com/de/sitemap.html</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.maria-loreto-kapuzinerinnen.com/de/sitemap.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maria-loreto-kapuzinerinnen.com/de/sitemap.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.maria-loreto-kapuzinerinnen.com/en/sitemap.html" />
   </url>
   <url>
     <loc>https://www.maria-loreto-kapuzinerinnen.com/en/sitemap.html</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.maria-loreto-kapuzinerinnen.com/de/sitemap.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maria-loreto-kapuzinerinnen.com/de/sitemap.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.maria-loreto-kapuzinerinnen.com/en/sitemap.html" />
   </url>
 </urlset>

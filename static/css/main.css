@@ -1,3 +1,17 @@
+/*
+ * Right-to-left (RTL) support
+ * <html dir> comes from build.text_direction(): "rtl" for ar/fa/he/ur/yi (or `rtl_languages` in config.yaml).
+ * - Use logical properties only (margin/padding-inline-*, border-inline-*, inset-inline-*, text-align: start).
+ *   Never add physical left/right for horizontal placement: they are identical in LTR but break in RTL.
+ *   Physical values stay only where they are symmetric (padding-left = padding-right) or purely decorative
+ *   (body glow blobs, hero gradients).
+ * - Flex rows, grids and `justify-content: flex-end` mirror by themselves. Do not add `order` or `row-reverse`:
+ *   section images keep their meaning (image_left = START side, so it sits on the right in RTL).
+ * - [dir="rtl"] overrides only where logical properties cannot express it (transforms, gradients, JS): see the
+ *   RTL block at the end of this file and motion.css.
+ * - Latin runs inside RTL text are wrapped in <bdi dir="ltr"> at build time (build.isolate_ltr_runs).
+ */
+
 /* Basic theme tokens */
 :root {
     /* Colors - Elegant, warm palette for historic/religious sites */
@@ -261,7 +275,7 @@ a:hover {
     .site-header .logo {
         flex: 0 1 auto;
         max-width: min(30rem, 25vw);
-        margin-right: 0;
+        margin-inline-end: 0;
     }
 
     .site-header .logo-text {
@@ -305,7 +319,7 @@ a:hover {
 .main-nav > .nav-item + a::before {
     content: "";
     position: absolute;
-    left: var(--main-nav-divider-offset);
+    inset-inline-start: var(--main-nav-divider-offset);
     top: 50%;
     transform: translateY(-50%);
     width: 1px;
@@ -473,7 +487,7 @@ a:hover {
     justify-content: center;
     width: 2.05rem;
     height: 2.05rem;
-    margin-left: 0;
+    margin-inline-start: 0;
     border-radius: 999px;
     font: inherit;
     line-height: 1;
@@ -505,8 +519,8 @@ a:hover {
 }
 
 .dropdown-content.lang-switch-dropdown {
-    left: auto;
-    right: 0;
+    inset-inline-start: auto;
+    inset-inline-end: 0;
     min-width: auto;
     width: max-content;
     max-width: none;
@@ -519,7 +533,7 @@ a:hover {
     padding: 0.72rem 0.8rem;
     font-size: 1.3rem;
     font-weight: 600;
-    text-align: left;
+    text-align: start;
     letter-spacing: 0.01em;
 }
 
@@ -555,7 +569,7 @@ a:hover {
     align-items: center;
     justify-content: initial;
     gap: 0;
-    text-align: left;
+    text-align: start;
     color: var(--color-primary-dark);
     font-weight: 500;
 }
@@ -673,8 +687,8 @@ a:hover {
 }
 
 .lang-switch-dropdown {
-    left: auto;
-    right: 0;
+    inset-inline-start: auto;
+    inset-inline-end: 0;
     min-width: fit-content;
     max-width: none;
     width: fit-content;
@@ -686,7 +700,7 @@ a:hover {
     padding: 0.72rem 0.8rem;
     font-size: 1.3rem;
     font-weight: 600;
-    text-align: left;
+    text-align: start;
     letter-spacing: 0.01em;
     min-width: 4.6rem;
 }
@@ -736,7 +750,7 @@ a:hover {
 .site-search-panel {
     position: absolute;
     top: calc(100% + 0.55rem);
-    right: 0;
+    inset-inline-end: 0;
     min-width: min(24rem, calc(100vw - 2rem));
     padding: 0.5rem;
     border-radius: 1.1rem;
@@ -1026,7 +1040,7 @@ a:hover {
 }
 
 .site-overview-level-1 {
-    padding-left: 0;
+    padding-inline-start: 0;
 }
 
 .site-overview-level-1 > .site-overview-tree__item > a,
@@ -1041,17 +1055,62 @@ a:hover {
 
 .site-overview-level-2 {
     margin-top: 0.35rem;
-    padding-left: 1rem;
-    border-left: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
+    padding-inline-start: 1rem;
+    border-inline-start: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
 }
 
 .site-overview-level-3 {
     margin-top: 0.25rem;
-    padding-left: 0.9rem;
+    padding-inline-start: 0.9rem;
 }
 
 .site-overview-tree a:hover {
     color: var(--color-primary);
+}
+
+/* Related pages (build.related_pages): same nav group, end of the page */
+.related-pages {
+    margin-top: var(--space-md);
+    padding: clamp(1.1rem, 2.6vw, 1.5rem);
+    border: 1px solid color-mix(in srgb, var(--glass-border) 76%, var(--color-primary) 10%);
+    border-radius: 22px;
+    background: color-mix(in srgb, var(--glass-bg) 90%, transparent);
+    box-shadow: var(--glass-shadow);
+}
+
+.related-pages__title {
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+}
+
+.related-pages__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+    gap: 0.5rem 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.related-pages__link {
+    display: block;
+    height: 100%;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid color-mix(in srgb, var(--glass-border) 72%, var(--color-primary) 8%);
+    border-inline-start: 3px solid color-mix(in srgb, var(--color-primary) 45%, transparent);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--color-white) 66%, transparent);
+    color: var(--color-primary-dark);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.related-pages__link:hover,
+.related-pages__link:focus-visible {
+    color: var(--color-primary);
+    border-color: color-mix(in srgb, var(--color-primary) 35%, transparent);
 }
 
 /* Page Title (non-hero) */
@@ -1097,6 +1156,14 @@ a:hover {
     max-width: 100%;
 }
 
+/* Long URLs and long German compounds in running text must wrap instead of widening the page on phones. */
+.section-body a,
+.section-body h1,
+.section-body h2,
+.section-body h3 {
+    overflow-wrap: break-word;
+}
+
 .section-body--fullwidth {
     max-width: 100%;
 }
@@ -1131,7 +1198,7 @@ a:hover {
 .section-citation {
     margin: 0.7rem 0;
     padding: 0.72rem 1rem;
-    border-left: 4px solid color-mix(in srgb, var(--color-accent) 78%, var(--color-primary) 22%);
+    border-inline-start: 4px solid color-mix(in srgb, var(--color-accent) 78%, var(--color-primary) 22%);
     border-radius: 18px;
     background: linear-gradient(
         180deg,
@@ -1157,11 +1224,17 @@ a:hover {
 
 .section-citation__source {
     display: inline;
-    margin-left: 0.45rem;
+    margin-inline-start: 0.45rem;
     font-size: 0.92rem;
     font-weight: 700;
     letter-spacing: 0.02em;
     color: var(--color-primary-dark);
+}
+
+/* Mehrzeilige Zitate (<br>/<p>): Quelle in eigener Zeile statt am letzten Vers. */
+.section-citation__source--block {
+    display: block;
+    margin: 0.5rem 0 0;
 }
 
 .section-table-wrap {
@@ -1190,7 +1263,7 @@ a:hover {
 
 .section-table caption {
     padding: 0.7rem 1rem 0.5rem;
-    text-align: left;
+    text-align: start;
     font-weight: 700;
     color: var(--color-primary-dark);
 }
@@ -1198,7 +1271,7 @@ a:hover {
 .section-table th,
 .section-table td {
     padding: 0.6rem 0.9rem;
-    text-align: left;
+    text-align: start;
     vertical-align: top;
     border-bottom: 1px solid color-mix(in srgb, var(--glass-border) 70%, transparent);
 }
@@ -1236,7 +1309,7 @@ a:hover {
 
     .section-table--wide tbody th[scope="row"] {
         position: sticky;
-        left: 0;
+        inset-inline-start: 0;
         min-width: 11rem;
         background: color-mix(in srgb, var(--color-white) 90%, var(--glass-bg-strong) 10%);
     }
@@ -1362,6 +1435,12 @@ a:hover {
     max-width: 100%;
 }
 
+/* Structured image_row with is_banner_row: a single picture spans the card like the old gs banners. */
+.content-section--banner .section-image-row__item:only-child {
+    flex-basis: 100%;
+    max-width: 100%;
+}
+
 .content-section--banner .gs-image-row.gs-banner-row img {
     display: block;
     width: 100% !important;
@@ -1382,8 +1461,9 @@ a:hover {
 /* Make raw HTML lists inside body content read well across all lesson pages. */
 .section-body ul,
 .section-body ol {
-    margin: 0.25rem 0 0.25rem 1.1rem;
-    padding-left: 1.1rem;
+    margin: 0.25rem 0;
+    margin-inline-start: 1.1rem;
+    padding-inline-start: 1.1rem;
 }
 
 .section-body ul {
@@ -1544,6 +1624,12 @@ a:hover {
     box-shadow: none;
 }
 
+/* Shown image is a smaller display copy (web_images.py); the link opens the original. */
+.image-original-link {
+    display: block;
+    cursor: zoom-in;
+}
+
 .section-image-caption {
     margin-top: var(--space-xs);
     font-size: 0.9rem;
@@ -1613,24 +1699,24 @@ a:hover {
 
 .section-list li {
     padding: 0.18rem 0;
-    padding-left: 1.22rem;
+    padding-inline-start: 1.22rem;
     position: relative;
 }
 
 .section-list > .section-list-item::before {
     content: '✟';
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     color: var(--color-accent);
 }
 
 .section-list > .section-list-item--has-children {
-    padding-left: 1.22rem;
+    padding-inline-start: 1.22rem;
 }
 
 .section-ordered-list {
     margin-top: 0.25rem;
-    padding-left: 1.22rem;
+    padding-inline-start: 1.22rem;
 }
 
 .section-ordered-list li {
@@ -1639,32 +1725,32 @@ a:hover {
 
 .section-ordered-list .section-list {
     margin-top: 0.1rem;
-    padding-left: 0.6rem;
+    padding-inline-start: 0.6rem;
 }
 
 .section-ordered-list .section-list li {
-    padding-left: 1.05rem;
+    padding-inline-start: 1.05rem;
 }
 
 @media (max-width: 768px) {
     .section-list li {
-        padding-left: 1rem;
+        padding-inline-start: 1rem;
     }
 
     .section-list > .section-list-item--has-children {
-        padding-left: 1rem;
+        padding-inline-start: 1rem;
     }
 
     .section-ordered-list {
-        padding-left: 1rem;
+        padding-inline-start: 1rem;
     }
 
     .section-ordered-list .section-list {
-        padding-left: 0.45rem;
+        padding-inline-start: 0.45rem;
     }
 
     .section-ordered-list .section-list li {
-        padding-left: 0.9rem;
+        padding-inline-start: 0.9rem;
     }
 }
 
@@ -1736,7 +1822,7 @@ a:hover {
 .footer-grid p,
 .footer-grid li {
     margin: 0 0 0.35rem 0;
-    text-align: left;
+    text-align: start;
     opacity: 0.9;
     line-height: 1.55;
 }
@@ -1801,7 +1887,7 @@ a:hover {
 .scroll-to-top {
     position: fixed;
     bottom: 2rem;
-    right: 2rem;
+    inset-inline-end: 2rem;
     background: color-mix(in srgb, var(--color-primary) 76%, white 24%);
     color: var(--color-white);
     width: 50px;
@@ -1873,7 +1959,7 @@ a:hover {
     /* Adjust scroll-to-top button for mobile */
     .scroll-to-top {
         bottom: 1rem;
-        right: 1rem;
+        inset-inline-end: 1rem;
         width: 45px;
         height: 45px;
     }
@@ -1966,7 +2052,7 @@ a:hover {
 .mobile-menu-close {
     position: absolute;
     top: 1rem;
-    right: 1rem;
+    inset-inline-end: 1rem;
     width: 48px;
     height: 48px;
     font-size: 2rem;
@@ -2091,7 +2177,7 @@ a:hover {
 
 .not-found-search-results-list {
     margin: 0;
-    padding-left: 1.2rem;
+    padding-inline-start: 1.2rem;
 }
 
 .not-found-search-results-list li + li {
@@ -2200,7 +2286,7 @@ a:hover {
     font-weight: 500;
     color: var(--color-text);
     cursor: pointer;
-    text-align: left;
+    text-align: start;
     font: inherit;
 }
 .mobile-nav-group-toggle:hover {
@@ -2226,19 +2312,19 @@ a:hover {
 }
 .mobile-nav-level-1.mobile-nav-link,
 .mobile-nav-level-1.mobile-nav-group-toggle {
-    padding-left: calc(var(--space-md) + var(--space-sm));
+    padding-inline-start: calc(var(--space-md) + var(--space-sm));
     font-size: 1.1rem;
 }
 
 .mobile-nav-level-2.mobile-nav-link,
 .mobile-nav-level-2.mobile-nav-group-toggle {
-    padding-left: var(--space-lg);
+    padding-inline-start: var(--space-lg);
     font-size: 1rem;
 }
 
 .mobile-nav-level-3.mobile-nav-link,
 .mobile-nav-level-3.mobile-nav-group-toggle {
-    padding-left: calc(var(--space-lg) + var(--space-sm));
+    padding-inline-start: calc(var(--space-lg) + var(--space-sm));
     font-size: 0.95rem;
 }
 .mobile-nav-sublinks .mobile-nav-group {
@@ -2265,12 +2351,12 @@ a:hover {
         justify-content: flex-end;
         flex: 0 0 auto;
         gap: 0.25rem;
-        margin-left: auto;
+        margin-inline-start: auto;
     }
 
     .burger-btn {
         display: flex;
-        margin-left: 0;
+        margin-inline-start: 0;
     }
     .site-header .main-nav {
         display: none !important;
@@ -2382,7 +2468,7 @@ a:hover {
     border-radius: 18px;
     padding: 0.35rem 0;
     top: 100%;
-    left: 0;
+    inset-inline-start: 0;
     border: 1px solid color-mix(in srgb, var(--color-white) 56%, var(--color-bg-alt) 30%, var(--color-primary) 14%);
     backdrop-filter: blur(15px) saturate(138%);
     -webkit-backdrop-filter: blur(15px) saturate(138%);
@@ -2447,7 +2533,7 @@ a:hover {
     content: "";
     position: absolute;
     top: 0.45rem;
-    right: 0;
+    inset-inline-end: 0;
     width: 1px;
     height: calc(100% - 0.9rem);
     background: rgba(0, 0, 0, 0.14);
@@ -2482,7 +2568,8 @@ a:hover {
     box-shadow: none;
     border-radius: 0;
     background: transparent;
-    padding: 0 0 0 0.35rem;
+    padding: 0;
+    padding-inline-start: 0.35rem;
     margin: 0;
 }
 
@@ -2493,8 +2580,8 @@ a:hover {
 
 /* Language dropdown must override the shared desktop dropdown minimum width. */
 .dropdown-content.lang-switch-dropdown {
-    left: auto;
-    right: 0;
+    inset-inline-start: auto;
+    inset-inline-end: 0;
     min-width: auto;
     width: max-content;
     max-width: none;
@@ -2507,7 +2594,7 @@ a:hover {
     padding: 0.72rem 0.8rem;
     font-size: 1.3rem;
     font-weight: 600;
-    text-align: left;
+    text-align: start;
     letter-spacing: 0.01em;
 }
 
@@ -2531,4 +2618,42 @@ a:hover {
     transform: scale(1.02);
 }
 
+/* ---------- Right-to-left languages (see the comment block at the top of this file) ---------- */
 
+/* Cursive scripts: letter-spacing breaks the joining, uppercase does not exist. Latin-only font stacks have no Arabic glyphs. */
+html[dir="rtl"] {
+    --font-body: 'Segoe UI', Tahoma, 'Noto Naskh Arabic', 'Geeza Pro', 'Arabic Typesetting', sans-serif;
+    --font-heading: var(--font-body);
+}
+
+html[dir="rtl"] *,
+html[dir="rtl"] *::before,
+html[dir="rtl"] *::after {
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+/* Directional glyphs inside the page chrome. */
+html[dir="rtl"] .site-search-trigger__icon {
+    transform: scaleX(-1);
+}
+
+/* Flex containers drop the whitespace between a text run and an isolated Latin run (<bdi>): put the space back. */
+html[dir="rtl"] .main-nav a bdi,
+html[dir="rtl"] .main-nav .dropdown-trigger bdi {
+    /* Physical on purpose: the <bdi> is dir="ltr", so logical properties would resolve to the wrong side. */
+    margin-right: 0.25em;
+}
+
+/* The Latin placeholder (see dir="auto" on the search inputs) must not be cut off at its start. */
+html[dir="rtl"] .site-search-input,
+html[dir="rtl"] .mobile-search-input {
+    text-overflow: ellipsis;
+}
+
+/* Addresses, phone numbers and e-mails stay left-to-right and do not pull neighbouring punctuation along. */
+html[dir="rtl"] a[href^="mailto:"],
+html[dir="rtl"] a[href^="tel:"] {
+    direction: ltr;
+    unicode-bidi: isolate;
+}

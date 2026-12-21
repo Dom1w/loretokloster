@@ -9,7 +9,6 @@
 
     var REVEAL_SELECTOR = '.site-main > .container > :is(.content-section, .page-title, .site-overview-page, .contact-section)';
     var STAGGER_SELECTOR = '.site-main > .container > .content-section > .section-inner > .section-list, .mobile-nav';
-    var RTL_LANG = /^(ar|he|fa|ur)(-|$)/i;
 
     /* ---- Kinetic title: wrap each word of the hero h1 in an animated span ---- */
     function splitWords(node, counter) {
@@ -38,7 +37,8 @@
     var heroTitle = document.querySelector('.hero-content h1');
     if (heroTitle) {
         // Inline-block words would reverse the word order of right-to-left scripts.
-        if (RTL_LANG.test(root.lang)) {
+        // `dir` comes from the build (build.text_direction), the single source of truth.
+        if (root.dir === 'rtl') {
             heroTitle.classList.add('kt-whole');
         } else {
             splitWords(heroTitle, { i: 0 });

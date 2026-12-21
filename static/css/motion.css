@@ -54,6 +54,12 @@
             from { transform: scaleX(0); }
             to { transform: scaleX(1); }
         }
+
+        /* Right-to-left pages: the bar grows from the right edge. */
+        html[dir="rtl"].motion .site-main::before {
+            transform-origin: 100% 50%;
+            background: linear-gradient(270deg, var(--color-primary), var(--color-accent));
+        }
     }
 
     /* ---------- Hero ---------- */
@@ -163,6 +169,16 @@
         html.motion .section-action-link:hover::after {
             translate: 110% 0;
             transition: translate 0.7s ease;
+        }
+
+        /* Right-to-left pages: the light sweeps against the left-to-right direction. */
+        html[dir="rtl"].motion .section-action-link::after {
+            background: linear-gradient(255deg, transparent 35%, rgba(255, 255, 255, 0.6) 50%, transparent 65%);
+            translate: 110% 0;
+        }
+
+        html[dir="rtl"].motion .section-action-link:hover::after {
+            translate: -110% 0;
         }
     }
 }
