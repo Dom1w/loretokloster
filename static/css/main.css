@@ -1022,7 +1022,7 @@ a:hover {
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
-.site-overview-level-0 > .site-overview-tree__item > a {
+.site-overview-level-0 > .site-overview-tree__item > :is(a, .site-overview-tree__label) {
     display: inline-block;
     margin-bottom: 0.65rem;
     color: var(--color-primary-dark);
@@ -1043,13 +1043,13 @@ a:hover {
     padding-inline-start: 0;
 }
 
-.site-overview-level-1 > .site-overview-tree__item > a,
-.site-overview-level-2 > .site-overview-tree__item > a,
-.site-overview-level-3 > .site-overview-tree__item > a {
+.site-overview-level-1 > .site-overview-tree__item > :is(a, .site-overview-tree__label),
+.site-overview-level-2 > .site-overview-tree__item > :is(a, .site-overview-tree__label),
+.site-overview-level-3 > .site-overview-tree__item > :is(a, .site-overview-tree__label) {
     color: var(--color-text);
 }
 
-.site-overview-level-1 > .site-overview-tree__item--branch > a {
+.site-overview-level-1 > .site-overview-tree__item--branch > :is(a, .site-overview-tree__label) {
     font-weight: 700;
 }
 
