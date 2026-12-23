@@ -1164,6 +1164,46 @@ a:hover {
     overflow-wrap: break-word;
 }
 
+/* Deep heading levels (long documents such as the catechism): never smaller than the running text. */
+.section-body h4,
+.section-body h5,
+.section-body h6,
+h5.section-heading,
+h6.section-heading {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-primary-dark);
+}
+
+h4.section-heading { font-size: 1.3rem; }
+h5.section-heading { font-size: 1.22rem; }
+h6.section-heading { font-size: 1.12rem; }
+
+.section-body h4,
+.section-body h5,
+.section-body h6 {
+    margin: 1.4rem 0 0.5rem;
+    font-size: 1.08rem;
+}
+
+/* Quotes inside running text: same look as the citation element (.section-citation). */
+.section-body blockquote {
+    margin: 0.7rem 0 1rem;
+    padding: 0.72rem 1rem;
+    border-inline-start: 4px solid color-mix(in srgb, var(--color-accent) 78%, var(--color-primary) 22%);
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--color-white) 50%, transparent);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.62;
+}
+
+/* Jump targets (table of contents, paragraph numbers) must not end up under the sticky header. */
+.content-section[id],
+.section-body [id] {
+    scroll-margin-top: 6.5rem;
+}
+
 .section-body--fullwidth {
     max-width: 100%;
 }
