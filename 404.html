@@ -441,7 +441,6 @@
         const siteSearch = document.querySelector('.site-search');
         const siteSearchTrigger = siteSearch ? siteSearch.querySelector('.site-search-trigger') : null;
         const siteSearchInput = siteSearch ? siteSearch.querySelector('.site-search-input') : null;
-        const notFoundSearchConfig = {"default_language": "en", "entries": [{"lang": "de", "path": "de/375-jahre-gnadenreiches-loretokindlein-in-salzburg.html", "slug": "375-jahre-gnadenreiches-loretokindlein-in-salzburg", "title": "375 Jahre Gnadenreiches Loretokindlein in Salzburg"}, {"lang": "de", "path": "de/", "slug": "", "title": "Loretokloster Salzburg"}, {"lang": "de", "path": "de/sitemap.html", "slug": "sitemap", "title": "Sitemap"}, {"lang": "en", "path": "en/375-jahre-gnadenreiches-loretokindlein-in-salzburg.html", "slug": "375-jahre-gnadenreiches-loretokindlein-in-salzburg", "title": "375 Years of the Grace-Filled Loreto Child in Salzburg"}, {"lang": "en", "path": "en/", "slug": "", "title": "Loreto Convent Salzburg"}, {"lang": "en", "path": "en/sitemap.html", "slug": "sitemap", "title": "Sitemap"}], "home_label": "Zur Startseite", "localizations": {"de": {"body": "\u003cp\u003eDie angeforderte Adresse konnte nicht gefunden werden oder ist nach der Umstellung der Website unter einer neuen URL erreichbar.\u003c/p\u003e\u003cdiv class=\"not-found-search-results\" data-not-found-search-results hidden\u003e\u003ch3\u003eM\u00f6glicherweise meintest du:\u003c/h3\u003e\u003cul class=\"not-found-search-results-list\" data-not-found-search-results-list\u003e\u003c/ul\u003e\u003c/div\u003e\u003cp class=\"not-found-search-empty\" data-not-found-search-empty hidden\u003eIch habe lokal nichts Passendes gefunden. Probiere die Google-Suche oder die Sitemap.\u003c/p\u003e\u003cform class=\"not-found-search-form\" data-not-found-search-form\u003e\u003clabel class=\"not-found-search-label\" for=\"notFoundSearchInput\"\u003eSuchbegriff\u003c/label\u003e\u003cinput id=\"notFoundSearchInput\" class=\"not-found-search-input\" type=\"search\" name=\"term\" autocomplete=\"off\" placeholder=\"z. B. Katechismus\"\u003e\u003cdiv class=\"not-found-search-actions\"\u003e\u003cbutton type=\"submit\" class=\"not-found-search-submit\"\u003eAuf dieser Website suchen\u003c/button\u003e\u003cbutton type=\"button\" class=\"not-found-search-secondary\" data-not-found-google-search\u003eMit Google suchen\u003c/button\u003e\u003c/div\u003e\u003c/form\u003e\u003cp\u003e\u003ca href=\"https://www.maria-loreto-kapuzinerinnen.com/de/\"\u003eZur Startseite\u003c/a\u003e\u003c/p\u003e", "description": "Die angeforderte Seite konnte nicht gefunden werden.", "dir": "ltr", "document_title": "Seite nicht gefunden | Loretokloster Salzburg", "heading": "Diese Seite gibt es nicht unter dieser URL", "title": "Seite nicht gefunden"}, "en": {"body": "\u003cp\u003eThe URL you requested could not be found or may now live under a different address.\u003c/p\u003e\u003cdiv class=\"not-found-search-results\" data-not-found-search-results hidden\u003e\u003ch3\u003eYou may have meant:\u003c/h3\u003e\u003cul class=\"not-found-search-results-list\" data-not-found-search-results-list\u003e\u003c/ul\u003e\u003c/div\u003e\u003cp class=\"not-found-search-empty\" data-not-found-search-empty hidden\u003eI could not find a good local match. Try Google search or the sitemap.\u003c/p\u003e\u003cform class=\"not-found-search-form\" data-not-found-search-form\u003e\u003clabel class=\"not-found-search-label\" for=\"notFoundSearchInput\"\u003eSearch term\u003c/label\u003e\u003cinput id=\"notFoundSearchInput\" class=\"not-found-search-input\" type=\"search\" name=\"term\" autocomplete=\"off\" placeholder=\"e.g. catechism\"\u003e\u003cdiv class=\"not-found-search-actions\"\u003e\u003cbutton type=\"submit\" class=\"not-found-search-submit\"\u003eSearch this site\u003c/button\u003e\u003cbutton type=\"button\" class=\"not-found-search-secondary\" data-not-found-google-search\u003eSearch with Google\u003c/button\u003e\u003c/div\u003e\u003c/form\u003e\u003cp\u003e\u003ca href=\"https://www.maria-loreto-kapuzinerinnen.com/en/\"\u003eBack to homepage\u003c/a\u003e\u003c/p\u003e", "description": "The requested page could not be found.", "dir": "ltr", "document_title": "Page not found | Loretokloster Salzburg", "heading": "This page does not exist", "title": "Page not found"}}};
         const mobileInstallButton = document.getElementById('mobileInstallButton');
         let deferredInstallPrompt = null;
 
@@ -473,6 +472,9 @@
                 window.location.href = buildGoogleSearchUrl(scope, term);
             });
         });
+
+        
+        const notFoundSearchConfig = {"default_language": "en", "entries": [{"lang": "de", "path": "de/375-jahre-gnadenreiches-loretokindlein-in-salzburg.html", "slug": "375-jahre-gnadenreiches-loretokindlein-in-salzburg", "title": "375 Jahre Gnadenreiches Loretokindlein in Salzburg"}, {"lang": "de", "path": "de/", "slug": "", "title": "Loretokloster Salzburg"}, {"lang": "de", "path": "de/sitemap.html", "slug": "sitemap", "title": "Sitemap"}, {"lang": "en", "path": "en/375-jahre-gnadenreiches-loretokindlein-in-salzburg.html", "slug": "375-jahre-gnadenreiches-loretokindlein-in-salzburg", "title": "375 Years of the Grace-Filled Loreto Child in Salzburg"}, {"lang": "en", "path": "en/", "slug": "", "title": "Loreto Convent Salzburg"}, {"lang": "en", "path": "en/sitemap.html", "slug": "sitemap", "title": "Sitemap"}], "home_label": "Zur Startseite", "localizations": {"de": {"body": "\u003cp\u003eDie angeforderte Adresse konnte nicht gefunden werden oder ist nach der Umstellung der Website unter einer neuen URL erreichbar.\u003c/p\u003e\u003cdiv class=\"not-found-search-results\" data-not-found-search-results hidden\u003e\u003ch3\u003eM\u00f6glicherweise meintest du:\u003c/h3\u003e\u003cul class=\"not-found-search-results-list\" data-not-found-search-results-list\u003e\u003c/ul\u003e\u003c/div\u003e\u003cp class=\"not-found-search-empty\" data-not-found-search-empty hidden\u003eIch habe lokal nichts Passendes gefunden. Probiere die Google-Suche oder die Sitemap.\u003c/p\u003e\u003cform class=\"not-found-search-form\" data-not-found-search-form\u003e\u003clabel class=\"not-found-search-label\" for=\"notFoundSearchInput\"\u003eSuchbegriff\u003c/label\u003e\u003cinput id=\"notFoundSearchInput\" class=\"not-found-search-input\" type=\"search\" name=\"term\" autocomplete=\"off\" placeholder=\"z. B. Katechismus\"\u003e\u003cdiv class=\"not-found-search-actions\"\u003e\u003cbutton type=\"submit\" class=\"not-found-search-submit\"\u003eAuf dieser Website suchen\u003c/button\u003e\u003cbutton type=\"button\" class=\"not-found-search-secondary\" data-not-found-google-search\u003eMit Google suchen\u003c/button\u003e\u003c/div\u003e\u003c/form\u003e\u003cp\u003e\u003ca href=\"https://www.maria-loreto-kapuzinerinnen.com/de/\"\u003eZur Startseite\u003c/a\u003e\u003c/p\u003e", "description": "Die angeforderte Seite konnte nicht gefunden werden.", "dir": "ltr", "document_title": "Seite nicht gefunden | Loretokloster Salzburg", "heading": "Diese Seite gibt es nicht unter dieser URL", "title": "Seite nicht gefunden"}, "en": {"body": "\u003cp\u003eThe URL you requested could not be found or may now live under a different address.\u003c/p\u003e\u003cdiv class=\"not-found-search-results\" data-not-found-search-results hidden\u003e\u003ch3\u003eYou may have meant:\u003c/h3\u003e\u003cul class=\"not-found-search-results-list\" data-not-found-search-results-list\u003e\u003c/ul\u003e\u003c/div\u003e\u003cp class=\"not-found-search-empty\" data-not-found-search-empty hidden\u003eI could not find a good local match. Try Google search or the sitemap.\u003c/p\u003e\u003cform class=\"not-found-search-form\" data-not-found-search-form\u003e\u003clabel class=\"not-found-search-label\" for=\"notFoundSearchInput\"\u003eSearch term\u003c/label\u003e\u003cinput id=\"notFoundSearchInput\" class=\"not-found-search-input\" type=\"search\" name=\"term\" autocomplete=\"off\" placeholder=\"e.g. catechism\"\u003e\u003cdiv class=\"not-found-search-actions\"\u003e\u003cbutton type=\"submit\" class=\"not-found-search-submit\"\u003eSearch this site\u003c/button\u003e\u003cbutton type=\"button\" class=\"not-found-search-secondary\" data-not-found-google-search\u003eSearch with Google\u003c/button\u003e\u003c/div\u003e\u003c/form\u003e\u003cp\u003e\u003ca href=\"https://www.maria-loreto-kapuzinerinnen.com/en/\"\u003eBack to homepage\u003c/a\u003e\u003c/p\u003e", "description": "The requested page could not be found.", "dir": "ltr", "document_title": "Page not found | Loretokloster Salzburg", "heading": "This page does not exist", "title": "Page not found"}}, "origin_language": "de"};
 
         function normalizeSearchText(value) {
             return (value || '')
@@ -519,6 +521,49 @@
                 else if (token && normalizedTitle.includes(token)) score += 8;
             });
             return score;
+        }
+
+        // Words of an address or title for comparing: order, umlaut spelling (ü, ue, u) and case do not matter.
+        function comparableWords(value) {
+            return normalizeSearchText((value || '').replace(/ß/g, 'ss'))
+                .replace(/([aou])e/g, '$1')
+                .split(' ').filter(Boolean).sort();
+        }
+
+        // The one page an unknown address clearly means, otherwise null: same words as the slug or title of
+        // exactly one page in the language of the address, or else all words found in exactly one page.
+        function findUniqueNotFoundTarget(entries, term, lang) {
+            const words = comparableWords(term);
+            if (words.join('').replace(/[^a-z]/g, '').length < 4) return null;
+            const candidates = entries
+                .filter(function(entry) { return entry.lang === lang; })
+                .map(function(entry) {
+                    return { entry: entry, texts: [comparableWords(entry.slug), comparableWords(entry.title)] };
+                });
+            const same = candidates.filter(function(candidate) {
+                return candidate.texts.some(function(text) { return text.join(' ') === words.join(' '); });
+            });
+            const matches = same.length ? same : candidates.filter(function(candidate) {
+                return candidate.texts.some(function(text) {
+                    return words.every(function(word) { return text.includes(word); });
+                });
+            });
+            return matches.length === 1 ? matches[0].entry : null;
+        }
+
+        function redirectNotFoundPage() {
+            if (!notFoundSearchConfig || !notFoundSearchConfig.entries) return;
+            const allLangs = ["de", "en"];
+            const lang = window.location.pathname.split('/').find(function(segment) {
+                return allLangs.includes(segment.toLowerCase());
+            }) || notFoundSearchConfig.origin_language;
+            const target = findUniqueNotFoundTarget(
+                notFoundSearchConfig.entries, extract404SearchTerm(allLangs), lang.toLowerCase());
+            if (!target) return;
+            const url = new URL(`https://www.maria-loreto-kapuzinerinnen.com/${target.path}`, window.location.href);
+            // Never reload the same address: the page may be missing right after a deploy.
+            if (url.pathname.replace(/\.html$/, '') === window.location.pathname.replace(/\.html$/, '')) return;
+            window.location.replace(url.href + window.location.search + window.location.hash);
         }
 
         function localizeNotFoundPage() {
@@ -628,8 +673,10 @@
                 });
             }
         }
+        redirectNotFoundPage();
         localizeNotFoundPage();
         setupNotFoundSearch();
+        
         
         function openMobileMenu() {
             mobileMenu.classList.add('open');
