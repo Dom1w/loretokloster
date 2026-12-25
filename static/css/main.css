@@ -127,6 +127,12 @@ a {
     transition: color 0.2s ease;
 }
 
+/* Link to a page that is not translated yet (build.link_untranslated_pages): "... (de)" */
+.site-main a[href^="../"][hreflang]:not(:has(img))::after {
+    content: " (" attr(hreflang) ")";
+    font-size: 0.85em;
+}
+
 a:hover {
     color: var(--color-accent);
 }
